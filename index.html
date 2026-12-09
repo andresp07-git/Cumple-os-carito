@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Cumpleaños, Carito ✨</title>
+  <meta
+    name="description"
+    content="Una página especial de cumpleaños para Carito con nuestros mejores recuerdos en fotos y videos."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <header class="topbar">
+    <a href="#inicio" class="brand">Para Carito ♥</a>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#carta">Carta</a>
+      <a href="#razones">Razones</a>
+      <a href="#recuerdos">Recuerdos</a>
+      <a href="#deseo">Tu Deseo</a>
+    </nav>
+    <button id="celebrate-btn" class="btn btn-soft" type="button">
+      Celebrar ✨
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+      <div class="hero-glow hero-glow-left" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-right" aria-hidden="true"></div>
+
+      <div class="hero-content reveal">
+        <span class="pill-badge">Edición Especial de Cumpleaños</span>
+        <h1 id="hero-title">¡Feliz Cumpleaños, Carito!</h1>
+        <p id="hero-subtitle" class="hero-subtitle">
+          Un pequeño rincón hecho con todo mi amor para celebrar tu vida y cada momento juntos.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#carta" class="btn btn-primary" id="open-letter-cta">Leer mi carta 💌</a>
+          <a href="#recuerdos" class="btn btn-outline">Explorar recuerdos</a>
+        </div>
+
+        <div class="hero-stats" id="hero-stats" aria-label="Resumen del álbum">
+          <div class="stat-card">
+            <span class="stat-num" id="stat-photos">0</span>
+            <span class="stat-label">Fotos especiales</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="stat-videos">0</span>
+            <span class="stat-label">Videos juntos</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">∞</span>
+            <span class="stat-label">Motivos para amarte</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" aria-label="Collage destacado">
+        <div class="polaroid-stack" id="hero-polaroids"></div>
+      </div>
+    </section>
+
+    <!-- Carta Interactiva -->
+    <section id="carta" class="section letter-section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Con todo mi corazón</span>
+        <h2>Una Carta Para Ti</h2>
+      </div>
+
+      <div class="envelope-stage reveal">
+        <div class="envelope-wrapper" id="envelope-wrapper">
+          <button
+            id="envelope-toggle"
+            class="envelope-closed"
+            type="button"
+            aria-expanded="false"
+            aria-controls="letter-paper"
+          >
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <span class="wax-seal" aria-hidden="true">♥</span>
+            <span class="envelope-hint">Toca el sello para abrir tu carta</span>
+          </button>
+
+          <article id="letter-paper" class="letter-paper" hidden>
+            <div class="letter-header">
+              <span class="letter-date">Para la persona más especial</span>
+              <h3 id="letter-heading">Mi querida Carito,</h3>
+            </div>
+            <div id="letter-body" class="letter-body"></div>
+            <p id="letter-toast" class="letter-toast"></p>
+
+            <div id="audio-dedication-box" class="audio-box" hidden>
+              <p class="audio-label">🎧 Escucha tu dedicatoria narrada</p>
+              <audio id="dedication-audio" controls preload="metadata"></audio>
+            </div>
+
+            <div class="letter-footer">
+              <span>Siempre tuyo ♥</span>
+              <button id="close-letter-btn" class="btn-link" type="button">Guardar en el sobre</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Razones -->
+    <section id="razones" class="section reasons-section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Lo que más amo de ti</span>
+        <h2>Cuatro Verdades Sobre Ti</h2>
+      </div>
+
+      <div class="reasons-grid">
+        <article class="reason-card reveal">
+          <span class="reason-icon" aria-hidden="true">🌸</span>
+          <h3>Tu luz natural</h3>
+          <p>Tienes esa magia de iluminar cualquier habitación apenas sonríes y haces todo más ligero.</p>
+        </article>
+        <article class="reason-card reveal">
+          <span class="reason-icon" aria-hidden="true">✨</span>
+          <h3>Tu corazón enorme</h3>
+          <p>Admiro la ternura, la fuerza y el cariño con el que cuidas cada detalle y a quienes amas.</p>
+        </article>
+        <article class="reason-card reveal">
+          <span class="reason-icon" aria-hidden="true">🌙</span>
+          <h3>Nuestras risas</h3>
+          <p>Contigo hasta los momentos más cotidianos terminan convirtiéndose en historias inolvidables.</p>
+        </article>
+        <article class="reason-card reveal">
+          <span class="reason-icon" aria-hidden="true">🥂</span>
+          <h3>Nuestro futuro</h3>
+          <p>Lo mejor de todo lo que hemos vivido es saber que todavía nos faltan mil aventuras por delante.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Galería de Recuerdos -->
+    <section id="recuerdos" class="section gallery-section">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Nuestra colección</span>
+        <h2>Nuestros Recuerdos</h2>
+        <p class="section-desc">
+          Haz clic en cualquier foto o video para verlo en grande.
+        </p>
+      </div>
+
+      <div class="filter-bar reveal" id="filter-bar" role="tablist" aria-label="Filtrar recuerdos">
+        <button class="filter-btn active" type="button" data-filter="all">Todos</button>
+        <button class="filter-btn" type="button" data-filter="image">Fotos</button>
+        <button class="filter-btn" type="button" data-filter="video">Videos</button>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid" aria-live="polite"></div>
+    </section>
+
+    <!-- Pastel & Deseo -->
+    <section id="deseo" class="section wish-section">
+      <div class="wish-card reveal">
+        <span class="eyebrow">Momento del pastel</span>
+        <h2>Cierra los ojos y pide un deseo</h2>
+        <p>Toca las velitas para soplarlas y pedir tu deseo de cumpleaños.</p>
+
+        <button
+          id="cake-btn"
+          class="cake-stage"
+          type="button"
+          aria-label="Soplar las velitas de cumpleaños"
+        >
+          <div class="candles" id="candles">
+            <span class="candle"><span class="flame"></span></span>
+            <span class="candle"><span class="flame"></span></span>
+            <span class="candle"><span class="flame"></span></span>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-body">
+            <span class="cake-label">Carito</span>
+          </div>
+          <div class="cake-plate"></div>
+        </button>
+
+        <p id="wish-message" class="wish-message" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Hecho con mucho amor para <strong>Carito</strong> • Feliz Cumpleaños 🎂✨</p>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Cerrar">✕</button>
+    <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Anterior">‹</button>
+
+    <div class="lightbox-content">
+      <div id="lightbox-media" class="lightbox-media"></div>
+      <div class="lightbox-info">
+        <span id="lightbox-badge" class="mood-tag"></span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-caption"></p>
+      </div>
+    </div>
+
+    <button id="lightbox-next" class="lightbox-nav lightbox-next" type="button" aria-label="Siguiente">›</button>
+  </div>
+
+  <script src="gallery-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
